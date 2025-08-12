@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS Module Test</title>
+</head>
+<body>
+    <h1>Testing JS Module and Regular JS</h1>
+
+    <a href="data.json">View JSON</a>
+    
+    <!-- Load regular JS file (not a module) -->
+    <script src="regular.js"></script>
+    
+    <!-- Load JS as module -->
+    <script type="module" src="module.js"></script>
+
+    <!-- Load JSON with JavaScript -->
+    <script>
+        fetch('data.json')
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error(`HTTP error! Status: ${response.status}`);
+                }
+                return response.json();
+            })
+            .then(data => {
+                console.log('Loaded JSON data:', data);
+            })
+            .catch(error => {
+                console.error('Error loading JSON:', error);
+            });
+    </script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+
+subdomain.your-cool-url.com {
+    # log
+    tls internal
+    root /srv
+    handle {
+        reverse_proxy debug-app:8080
+    }
+    handle /static/* {
+        file_server
+    }
+}

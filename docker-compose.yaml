@@ -1,0 +1,24 @@
+services:
+  debug-tunnel:
+    container_name: debug-tunnel
+    image: cloudflare/cloudflared:latest
+    command: tunnel --no-autoupdate run
+    env_file: .env
+    restart: always
+    depends_on:
+      - debug-caddy
+
+  debug-caddy:
+    container_name: debug-caddy
+    restart: always
+    image: caddy:2-alpine
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile
+      - ./static:/srv/static
+    depends_on:
+      - debug-app
+
+  debug-app:
+    container_name: debug-app
+    image: mendhak/http-https-echo:37
+    restart: always
